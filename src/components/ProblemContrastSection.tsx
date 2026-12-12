@@ -21,19 +21,11 @@ export default function ProblemContrastSection() {
           </h2>
         </div>
 
-        <div className="mt-14 lg:mt-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-[#DEDCD8]">
-          {PROBLEM_PILLARS.map((item, index) => (
+        <div className="mt-14 lg:mt-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-[#DEDCD8] border-t border-b border-[#DEDCD8]">
+          {PROBLEM_PILLARS.map((item) => (
             <div
               key={item.index}
-              className={`pt-8 pb-6 sm:py-10 ${
-                index > 0 ? 'border-t sm:border-t-0 border-[#DEDCD8]' : ''
-              } ${
-                index % 2 === 1 ? 'sm:border-l sm:pl-8 lg:pl-8' : 'sm:pr-8'
-              } ${
-                index >= 2 ? 'sm:border-t lg:border-t-0' : ''
-              } ${
-                index > 0 ? 'lg:border-l lg:border-[#DEDCD8] lg:px-8' : 'lg:pr-8'
-              } ${index === 3 ? 'lg:pr-0' : ''}`}
+              className="bg-[#FFFFFF] px-0 py-8 sm:px-7 sm:py-10 lg:px-8"
             >
               <p className="font-mono text-[12px] font-medium uppercase tracking-[0.1em] text-[#0C0C0C] tabular-figure">
                 {item.index}. {item.title}

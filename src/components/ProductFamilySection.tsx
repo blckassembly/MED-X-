@@ -73,14 +73,15 @@ export default function ProductFamilySection({ onSelectModel }: ProductFamilySec
         {/* 4 -> 2 -> 1 Responsive Studio Product Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-5">
           {HARDWARE_MODELS.map((model) => {
+            const proportionalWidth = Math.min(96, model.relativeWidthPercent + 6);
             const widthPercent =
-              scaleMode === 'proportional' ? model.relativeWidthPercent : 92;
+              scaleMode === 'proportional' ? proportionalWidth : 92;
             const imgFailed = failedImages[model.id];
 
             return (
               <article
                 key={model.id}
-                className="group flex flex-col"
+                className="group flex flex-col min-w-0"
               >
                 <button
                   type="button"
@@ -90,9 +91,9 @@ export default function ProductFamilySection({ onSelectModel }: ProductFamilySec
                 >
                   {/* Studio-Gray Photographic Frame */}
                   <div
-                    className={`relative w-full aspect-[4/5] bg-[#DCDFE4] overflow-hidden flex flex-col px-5 sm:px-6 transition-colors duration-200 group-hover:bg-[#D3D7DD] ${
+                    className={`relative w-full aspect-[4/5] bg-[#DCDFE4] overflow-hidden flex flex-col px-4 sm:px-5 transition-colors duration-200 group-hover:bg-[#D3D7DD] ${
                       model.studioAlignment === 'floor'
-                        ? 'justify-end pb-10 sm:pb-12'
+                        ? 'justify-end pb-9 sm:pb-11'
                         : 'justify-center'
                     }`}
                   >
@@ -122,17 +123,17 @@ export default function ProductFamilySection({ onSelectModel }: ProductFamilySec
 
                   {/* Clean Technical Model Label Strip */}
                   <div className="pt-5 pb-2 border-b border-[#DEDCD8] transition-colors duration-150 group-hover:border-[#0C0C0C]">
-                    <div className="flex items-baseline justify-between gap-3">
-                      <h3 className="text-[28px] xl:text-[32px] font-bold tracking-[-0.03em] leading-[1.05] text-[#0C0C0C]">
+                    <div className="flex items-baseline justify-between gap-2">
+                      <h3 className="text-[24px] xl:text-[28px] 2xl:text-[32px] font-bold tracking-[-0.03em] leading-[1.05] text-[#0C0C0C] whitespace-nowrap">
                         {model.name}
                       </h3>
-                      <span className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.1em] text-[#5C6066] group-hover:text-[#FF5500] transition-colors duration-150 whitespace-nowrap shrink-0">
+                      <span className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.09em] text-[#5C6066] group-hover:text-[#FF5500] transition-colors duration-150 whitespace-nowrap shrink-0">
                         <span>Specs</span>
                         <ArrowUpRight className="h-3.5 w-3.5" />
                       </span>
                     </div>
 
-                    <p className="mt-1.5 text-[16px] font-normal text-[#3B3E42]">
+                    <p className="mt-1.5 text-[15px] xl:text-[16px] font-normal text-[#3B3E42]">
                       {model.category}
                     </p>
 

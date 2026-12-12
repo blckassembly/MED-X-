@@ -44,9 +44,9 @@ export default function TechnologySection() {
           <div
             role="tablist"
             aria-label="MED-X sensing modalities"
-            className="grid grid-cols-2 lg:grid-cols-4 border border-[#DEDCD8] bg-[#FFFFFF]"
+            className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-[#DEDCD8] border border-[#DEDCD8]"
           >
-            {SENSING_MODALITIES.map((mod, idx) => {
+            {SENSING_MODALITIES.map((mod) => {
               const isActive = mod.id === activeModality.id;
               return (
                 <button
@@ -55,11 +55,7 @@ export default function TechnologySection() {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActiveModalityId(mod.id)}
-                  className={`text-left px-5 py-5 sm:px-6 sm:py-6 cursor-pointer transition-colors duration-150 ${
-                    idx > 0 ? 'border-t sm:border-t-0 border-l border-[#DEDCD8]' : ''
-                  } ${idx === 2 ? 'border-l-0 lg:border-l border-t lg:border-t-0' : ''} ${
-                    idx === 3 ? 'border-t lg:border-t-0' : ''
-                  } ${
+                  className={`text-left px-4 py-5 sm:px-6 sm:py-6 cursor-pointer transition-colors duration-150 ${
                     isActive
                       ? 'bg-[#0C0C0C] text-[#FFFFFF]'
                       : 'bg-[#FFFFFF] text-[#0C0C0C] hover:bg-[#F6F4F1]'
@@ -67,14 +63,14 @@ export default function TechnologySection() {
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span
-                      className={`font-mono text-[11px] uppercase tracking-[0.1em] tabular-figure ${
+                      className={`font-mono text-[11px] uppercase tracking-[0.09em] tabular-figure ${
                         isActive ? 'text-[#FF5500]' : 'text-[#6E7278]'
                       }`}
                     >
                       {mod.index} / {mod.band}
                     </span>
                   </div>
-                  <p className="mt-2.5 text-[20px] sm:text-[22px] font-bold tracking-[-0.025em]">
+                  <p className="mt-2.5 text-[18px] sm:text-[22px] font-bold tracking-[-0.025em]">
                     {mod.name}
                   </p>
                   <p

@@ -34,12 +34,12 @@ export default function ApplicationsSection({ onSelectModel }: ApplicationsSecti
         </div>
 
         {/* 2x2 Architectural Hairline Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 border-t border-[#DEDCD8]">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-[#DEDCD8] border-t border-b border-[#DEDCD8]">
           {APPLICATION_DOMAINS.map((domain, index) => (
             <div
               key={domain.index}
-              className={`py-10 sm:py-12 flex flex-col justify-between border-b border-[#DEDCD8] ${
-                index % 2 === 1 ? 'md:border-l md:pl-10 lg:pl-14' : 'md:pr-10 lg:pr-14'
+              className={`bg-[#FFFFFF] py-10 sm:py-12 flex flex-col justify-between ${
+                index % 2 === 1 ? 'md:pl-10 lg:pl-14' : 'md:pr-10 lg:pr-14'
               }`}
             >
               <div>
