@@ -1,0 +1,8 @@
+{
+  "name": "MED-X™ — Multimodal Medical Hardware",
+  "description": "One modular hardware platform. Multiple sensing perspectives. Precision medical imaging and molecular tissue characterization hardware.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
